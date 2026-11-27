@@ -14,7 +14,7 @@ export function getAllowedOrigins() {
 
   return new Set([
     "http://localhost:5173",
-    "https://darshannandagavi.vercel.app/",
+    "https://darshannandagavi.vercel.app",
     ...(configuredOrigins || []),
   ]);
 }
