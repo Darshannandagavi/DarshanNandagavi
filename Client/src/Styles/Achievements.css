@@ -1,0 +1,488 @@
+.portfolio-achievements-section {
+  position: relative;
+  padding: 90px 40px;
+  border-top: 1px solid var(--theme-surface);
+  overflow: hidden;
+}
+
+.portfolio-achievements-decoration {
+  position: absolute;
+  top: 12%;
+  right: 3%;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(var(--theme-primary-rgb), 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.portfolio-achievements-decoration::before {
+  content: "";
+  position: absolute;
+  inset: 38px;
+  border: 1px solid rgba(var(--theme-primary-rgb), 0.07);
+  border-radius: inherit;
+}
+
+.portfolio-achievements-decoration::after {
+  content: "";
+  position: absolute;
+  inset: 82px;
+  border-radius: inherit;
+  background: rgba(var(--theme-primary-rgb), 0.04);
+}
+
+.portfolio-achievements-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.portfolio-achievements-header {
+  max-width: 720px;
+  margin-bottom: 42px;
+}
+
+.portfolio-achievements-header .section-label {
+  margin: 0 0 8px;
+  color: var(--theme-primary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.portfolio-achievements-header .section-title-text {
+  margin: 0;
+  color: var(--theme-text);
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.portfolio-achievements-introduction {
+  margin: 14px 0 0;
+  color: var(--theme-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.portfolio-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.portfolio-achievement-card {
+  min-width: 0;
+  border: 1px solid var(--theme-border);
+  border-radius: 18px;
+  background: var(--theme-card);
+  overflow: hidden;
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+}
+
+.portfolio-achievement-card:hover {
+  border-color: rgba(var(--theme-primary-rgb), 0.45);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.22);
+  transform: translateY(-4px);
+}
+
+.portfolio-achievement-carousel {
+  position: relative;
+  width: 100%;
+  padding: 18px 10px 0;
+  border-bottom: 1px solid var(--theme-border);
+}
+
+.portfolio-achievement-main-image-button {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.6;
+  box-sizing: border-box;
+  padding: 7px;
+  border: 1px solid var(--theme-border-strong);
+  border-radius: var(--carousel-radius);
+  background: var(--theme-surface);
+  display: block;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.portfolio-achievement-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+.portfolio-achievement-expand-label {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(10, 10, 10, 0.28);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.portfolio-achievement-main-image-button:hover
+  .portfolio-achievement-expand-label {
+  opacity: 1;
+}
+
+.portfolio-achievement-main-image-button:focus-visible
+  .portfolio-achievement-expand-label {
+  opacity: 1;
+}
+
+.portfolio-achievement-main-image-button:focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: -4px;
+}
+
+.portfolio-achievement-image-counter {
+  position: absolute;
+  top: 25px;
+  left: 18px;
+  z-index: 20;
+  padding: 5px 9px;
+  border: 1px solid var(--theme-border-strong);
+  border-radius: 7px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font-size: 0.65rem;
+  pointer-events: none;
+}
+
+/* Card content */
+
+.portfolio-achievement-content {
+  padding: 24px;
+}
+
+.portfolio-achievement-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.portfolio-achievement-icon {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(var(--theme-primary-rgb), 0.17);
+  border-radius: 11px;
+  background: rgba(var(--theme-primary-rgb), 0.1);
+  color: var(--theme-primary);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.portfolio-achievement-heading {
+  min-width: 0;
+}
+
+.portfolio-achievement-heading > p {
+  margin: 0 0 4px;
+  color: var(--theme-primary);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.portfolio-achievement-heading h3 {
+  margin: 0;
+  color: var(--theme-text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.portfolio-achievement-subtitle {
+  margin: 15px 0 0;
+  color: var(--theme-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.portfolio-achievement-meta {
+  margin-top: 11px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+}
+
+.portfolio-achievement-meta span {
+  color: var(--theme-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.portfolio-achievement-description {
+  margin: 17px 0 0;
+  color: var(--theme-muted);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.portfolio-achievement-responsibilities {
+  margin-top: 19px;
+  padding-top: 17px;
+  border-top: 1px solid var(--theme-border-strong);
+}
+
+.portfolio-achievement-responsibilities h4 {
+  margin: 0 0 11px;
+  color: var(--theme-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.portfolio-achievement-responsibilities ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portfolio-achievement-responsibilities li {
+  position: relative;
+  margin-bottom: 8px;
+  padding-left: 17px;
+  color: var(--theme-muted);
+  font-size: 0.73rem;
+  line-height: 1.55;
+}
+
+.portfolio-achievement-responsibilities li:last-child {
+  margin-bottom: 0;
+}
+
+.portfolio-achievement-responsibilities li::before {
+  content: "▸";
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--theme-primary);
+}
+
+.portfolio-achievement-technologies {
+  margin-top: 19px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.portfolio-achievement-technologies span {
+  padding: 5px 9px;
+  border: 1px solid var(--theme-border-strong);
+  border-radius: 7px;
+  background: var(--theme-border);
+  color: var(--theme-muted);
+  font-size: 0.66rem;
+}
+
+/* Modal */
+
+body.portfolio-achievement-modal-open {
+  overflow: hidden;
+}
+
+.portfolio-achievement-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  padding: 35px;
+  background: rgba(var(--theme-bg-primary-rgb), 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: portfolioAchievementModalFade 0.3s ease;
+}
+
+.portfolio-achievement-modal-close {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1002;
+  width: 43px;
+  height: 43px;
+  padding: 0;
+  border: 1px solid var(--theme-border-strong);
+  border-radius: 50%;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.portfolio-achievement-modal-close:hover {
+  border-color: var(--theme-primary);
+  color: var(--theme-primary);
+}
+
+.portfolio-achievement-modal-content {
+  width: min(900px, 100%);
+  max-height: calc(100vh - 70px);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  animation: portfolioAchievementModalScale 0.35s ease;
+}
+
+.portfolio-achievement-modal-carousel {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.portfolio-achievement-modal-slide {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--theme-border-strong);
+  border-radius: 14px;
+  background: var(--theme-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.portfolio-achievement-modal-slide img {
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+  object-fit: contain;
+  background: var(--theme-background);
+}
+
+.portfolio-achievement-modal-content figcaption {
+  padding: 12px 22px 0;
+  text-align: center;
+}
+
+.portfolio-achievement-modal-content figcaption span {
+  color: var(--theme-primary);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.portfolio-achievement-modal-content figcaption h2 {
+  margin: 6px 0 3px;
+  color: var(--theme-text);
+  font-size: 1.1rem;
+}
+
+.portfolio-achievement-modal-content figcaption p {
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: 0.76rem;
+}
+
+@keyframes portfolioAchievementModalFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes portfolioAchievementModalScale {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .portfolio-achievements-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-achievements-section {
+    padding: 60px 20px;
+  }
+
+  .portfolio-achievements-header .section-title-text {
+    font-size: 2rem;
+  }
+
+  .portfolio-achievement-modal {
+    padding: 18px;
+  }
+
+  .portfolio-achievement-modal-close {
+    top: 14px;
+    right: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-achievements-header {
+    margin-bottom: 32px;
+  }
+
+  .portfolio-achievement-content {
+    padding: 20px;
+  }
+
+  .portfolio-achievement-meta {
+    flex-direction: column;
+  }
+
+  .portfolio-achievement-modal-content {
+    max-height: calc(100dvh - 36px);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-achievement-card,
+  .portfolio-achievement-image,
+  .portfolio-achievement-image-overlay,
+  .portfolio-achievement-modal,
+  .portfolio-achievement-modal-content {
+    animation: none;
+    transition: none;
+  }
+}

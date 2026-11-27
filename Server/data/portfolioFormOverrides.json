@@ -1,0 +1,287 @@
+{
+  "identity": {
+    "fullName": "Darshan Ningappa Nandagavi",
+    "preferredName": "Darshan",
+    "location": "Karnataka, India",
+    "occupation": "Full Stack Developer",
+    "portfolio": "https://darshannandagavi.netlify.app",
+    "email": "nandagavidarshan562@gmail.com",
+    "phone": "+91 6362460082",
+    "github": "https://github.com/Darshannandagavi",
+    "linkedin": "https://www.linkedin.com/in/darshan-nandagavi"
+  },
+  "objective": "Full Stack Developer with hands-on experience building and deploying MERN applications, secure REST APIs, and AI-powered web solutions. Skilled in React.js, Node.js, Express.js, MongoDB, and Python, committed to delivering high-quality software solutions and contributing to scalable web products while continuously enhancing technical expertise.",
+  "about": [
+    "Full Stack Developer with hands-on experience building and deploying MERN applications, secure REST APIs, and AI-powered web solutions. Skilled in React.js, Node.js, Express.js, MongoDB, and Python, committed to delivering high-quality software solutions and contributing to scalable web products while continuously enhancing technical expertise."
+  ],
+  "education": [
+    {
+      "qualification": "Master of Computer Applications (MCA)",
+      "institution": "Presidency College, Bengaluru",
+      "period": "2025 – 2027",
+      "result": "CGPA: 8.5",
+      "description": ""
+    },
+    {
+      "qualification": "Bachelor of Computer Applications (BCA)",
+      "institution": "SDVS College, Sankeshwar, Belagavi",
+      "period": "2022 – 2025",
+      "result": "CGPA: 8.9",
+      "description": ""
+    },
+    {
+      "qualification": "Class XII (Science-PCMB)",
+      "institution": "SJPN College, Nidasoshi, Belagavi",
+      "period": "2020 – 2022",
+      "result": "Percentage: 72%",
+      "description": ""
+    },
+    {
+      "qualification": "Class X (SSLC)",
+      "institution": "Swami Vivekananda School, Sankeshwar, Belagavi",
+      "period": "2019 – 2020",
+      "result": "Percentage: 89.76%",
+      "description": ""
+    }
+  ],
+  "experience": [
+    {
+      "company": "Ligand Software Solutions",
+      "role": "Full-Stack Development Intern",
+      "location": "Sankeshwar, Karnataka",
+      "period": "Feb 2025 – Feb 2026",
+      "details": [
+        "Developed and maintained 5+ full-stack web applications using React.js, Node.js, Express.js, and MongoDB, contributing to feature development and production deployments.",
+        "Designed and implemented 99+ REST API endpoints powering a MERN-based LMS serving 700+ students, supporting authentication, academic management, AI interview coaching, and administrative operations.",
+        "Contributed to 3+ AI/ML and LLM-powered applications using Python, Flask, Scikit-learn, and modern AI tools in collaborative Git-based development environments."
+      ],
+      "technologies": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Python",
+        "Flask",
+        "Scikit-learn",
+        "Git"
+      ]
+    }
+  ],
+  "skills": {
+    "languages": [
+      "JavaScript (ES6+)",
+      "Python",
+      "C"
+    ],
+    "frontend": [
+      "React.js",
+      "Bootstrap",
+      "HTML5",
+      "CSS3",
+      "Axios"
+    ],
+    "backend": [
+      "Node.js",
+      "Express.js"
+    ],
+    "cloudStorage": [
+      "Cloudinary"
+    ],
+    "databaseAndStorage": [
+      "MongoDB"
+    ],
+    "machineLearning": [
+      "Scikit-learn",
+      "OpenCV",
+      "Model Integration via Flask API"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Postman",
+      "Vercel",
+      "Render",
+      "VS Code"
+    ],
+    "developmentPractices": [],
+    "softSkills": [
+      "Analytical",
+      "Self-Motivation",
+      "Adaptability",
+      "Collaboration"
+    ]
+  },
+  "projectDetails": {
+    "ligand-workspace": {
+      "title": "Ligand Work-Space (LMS)",
+      "subtitle": "Multi-College Learning Management System",
+      "category": "Production & Client Projects",
+      "organization": "Ligand Software Solutions",
+      "year": "2025–2026",
+      "role": "Full-Stack Developer",
+      "liveUrl": "https://liganddevelopers.vercel.app",
+      "overview": "Developed a MERN-based LMS platform serving 700+ students across multiple colleges with attendance, homework, fees, exams, and project management modules.",
+      "features": [
+        "Developed a MERN-based LMS platform serving 700+ students across multiple colleges with attendance, homework, fees, exams, and project management modules.",
+        "Built role-based admin tools for managing colleges, student registrations, pass-out status, project groups, exam scheduling, result visibility, and academic content distribution through a centralized dashboard."
+      ]
+    },
+    "cyber-attack-predictor": {
+      "title": "Cyber Attack Predictor",
+      "subtitle": "Python, Scikit-learn",
+      "category": "Full-Stack & AI Projects",
+      "organization": "Ligand Software Solutions",
+      "year": "2025",
+      "role": "ML & Full-Stack Developer",
+      "overview": "Trained and optimized a machine learning model using a 150MB dataset containing nearly 800,000 network traffic records and 40 security-related attributes for cyber attack prediction.",
+      "features": [
+        "Developed a Flask API and React dashboard that analyzes 40 network and website parameters in real time to identify malicious activity and potential security threats.",
+        "Implemented anomaly detection features including automatic account blocking for repeated failed logins, suspicious IP changes, and abnormal resource download behavior, requiring administrator approval for reactivation."
+      ]
+    },
+    "morse-security": {
+      "title": "Morse Security",
+      "subtitle": "MERN Stack",
+      "category": "Full-Stack & AI Projects",
+      "organization": "Ligand Software Solutions",
+      "year": "2025",
+      "role": "Full-Stack Developer",
+      "overview": "Developed a MERN-based secure file-sharing platform supporting 3 user roles (Guest, User, Admin) with JWT authentication and real-time notifications.",
+      "features": [
+        "Developed a MERN-based secure file-sharing platform supporting 3 user roles (Guest, User, Admin) with JWT authentication and real-time notifications.",
+        "Implemented password-protected file sharing using custom Morse-code encoding rules and email-based password delivery.",
+        "Built a local Morse decryption utility with secure download validation, access auditing, and temporary account banning for repeated failures."
+      ]
+    },
+    "letmyspace": {
+      "title": "LetMySpace",
+      "subtitle": "MERN Stack",
+      "category": "Full-Stack & AI Projects",
+      "organization": "SDVS College, Sankeshwar, Belagavi",
+      "year": "2025",
+      "role": "Full-Stack Developer",
+      "overview": "Developed a full-stack real estate platform enabling users to browse, list, manage, and search properties through a responsive React-based interface.",
+      "features": [
+        "Developed comprehensive property management workflows with Node.js and MongoDB, streamlining operations and improving efficiency for over 500 managed properties by 25%.",
+        "Integrated image upload functionality, advanced property filtering, and user-friendly dashboards to improve property listing and management experiences."
+      ]
+    }
+  },
+  "certifications": [
+    {
+      "name": "Programming in Python",
+      "provider": "Coursera",
+      "date": "",
+      "description": "",
+      "image": "/certificates/python_programming_coursera_certificate.png",
+      "downloadFile": "/certificates/python_programming_coursera_certificate.png",
+      "verificationUrl": "https://www.coursera.org/account/accomplishments/verify/HNKXVNJ3BU15"
+    },
+    {
+      "name": "Data Structures and Algorithms",
+      "provider": "Algorithms365",
+      "date": "",
+      "description": "",
+      "image": "/certificates/data_structure_by_Algorithm365.png",
+      "downloadFile": "/certificates/data_structure_by_Algorithm365.png",
+      "verificationUrl": "https://skills.algorithms365.com/learn/certificate/13055274-226527"
+    },
+    {
+      "name": "Job & Exam Aptitude Mastery",
+      "provider": "Coursera",
+      "date": "",
+      "description": "",
+      "image": "/certificates/math_aptitude.png",
+      "downloadFile": "/certificates/math_aptitude.png",
+      "verificationUrl": ""
+    }
+  ],
+  "achievementDetails": [
+    {
+      "title": "1st Place in Coding Competition",
+      "subtitle": "Presidency College, Bengaluru",
+      "organization": "Presidency College, Bengaluru",
+      "date": "",
+      "type": "Competition Winner",
+      "icon": "award",
+      "images": [
+        {
+          "src": "/Achievements/codestorm/codestorm1.jpeg",
+          "alt": "Receiving first place in the MCA coding competition"
+        },
+        {
+          "src": "/Achievements/codestorm/codestorm2.png",
+          "alt": "MCA coding competition certificate"
+        },
+        {
+          "src": "/Achievements/codestorm/codestorm3.png",
+          "alt": "MCA coding competition event"
+        },
+        {
+          "src": "/Achievements/codestorm/codestorm4.jpeg",
+          "alt": "MCA coding competition event"
+        }
+      ],
+      "description": "Secured 1st Place in a Coding Competition conducted at Presidency College, Bengaluru.",
+      "highlights": [
+        "Secured 1st Place in a Coding Competition conducted at Presidency College, Bengaluru."
+      ],
+      "technologies": [
+        "Programming",
+        "Data Structures",
+        "Problem Solving",
+        "Logical Thinking"
+      ]
+    },
+    {
+      "title": "End-to-End Client Project Delivery",
+      "subtitle": "Client Project",
+      "organization": "Client Project",
+      "date": "",
+      "type": "Client Achievement",
+      "icon": "code",
+      "images": [
+        {
+          "src": "/ligand-workspace.jpg",
+          "alt": "Ligand Work-Space project"
+        }
+      ],
+      "description": "Successfully delivered an end-to-end software project to a client, from development to deployment.",
+      "highlights": [
+        "Successfully delivered an end-to-end software project to a client, from development to deployment."
+      ],
+      "technologies": []
+    },
+    {
+      "title": "PW Rift & Avinya Hackathons",
+      "subtitle": "Hackathon Participation",
+      "organization": "SJIT College, Bengaluru",
+      "date": "",
+      "type": "Hackathon Participation",
+      "icon": "users",
+      "images": [
+        {
+          "src": "/Achievements/rift/rift1.jpg",
+          "alt": "PW RIFT Hackathon participation"
+        },
+        {
+          "src": "/Achievements/rift/rift2.jpg",
+          "alt": "Team working at PW RIFT Hackathon"
+        },
+        {
+          "src": "/Achievements/rift/rift3.jpg",
+          "alt": "PW RIFT Hackathon project presentation"
+        },
+        {
+          "src": "/Achievements/avinya/avinya1.jpeg",
+          "alt": "Avinya Hackathon participation"
+        }
+      ],
+      "description": "Participated in the PW Rift Hackathon, Avinya Hackathon at SJIT College, Bengaluru.",
+      "highlights": [
+        "Participated in the PW Rift Hackathon, Avinya Hackathon at SJIT College, Bengaluru."
+      ],
+      "technologies": []
+    }
+  ]
+}
