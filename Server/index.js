@@ -46,7 +46,7 @@ app.use('/api/contact', contactRoutes)
 app.use('/api/analytics', analyticsRoutes)
 app.use('/api/gemini', geminiRoutes)
 app.use('/api/admin', adminRoutes)
-
+app.use("/portfolio", portfolioRoutes);
 app.use((error, _request, response, _next) => {
   console.error(error)
 
