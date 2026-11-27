@@ -15,6 +15,8 @@ content automatically. Contact form messages are saved to the
 
 For production, deploy the frontend and API and set `VITE_API_URL` to the API
 base path or URL, for example `https://api.example.com/api`.
+For Vercel, set `VITE_API_URL=/api`; `vercel.json` forwards API requests to
+Render through the frontend origin so admin session cookies remain first-party.
 
 ## Admin editing
 
