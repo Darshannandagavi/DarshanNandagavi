@@ -13,10 +13,10 @@ export function getAllowedOrigins() {
     .filter(Boolean)
 
   return new Set([
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
+    "http://localhost:5173",
+    "https://darshannandagavi.vercel.app/",
     ...(configuredOrigins || []),
-  ])
+  ]);
 }
 
 export function isAllowedOrigin(origin) {
