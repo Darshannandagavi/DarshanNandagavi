@@ -74,21 +74,32 @@
 }
 
 .portfolio-achievement-card {
+  --scroll-glow: 0;
   min-width: 0;
   border: 1px solid var(--theme-border);
+  border-color: color-mix(
+    in srgb,
+    var(--theme-border) calc(100% - var(--scroll-glow, 0) * 85%),
+    var(--theme-primary)
+  );
   border-radius: 18px;
   background: var(--theme-card);
+  box-shadow:
+    0 0 calc(var(--scroll-glow, 0) * 28px)
+      rgba(var(--theme-primary-rgb), calc(var(--scroll-glow, 0) * 0.34)),
+    inset 0 0 calc(var(--scroll-glow, 0) * 16px)
+      rgba(var(--theme-primary-rgb), calc(var(--scroll-glow, 0) * 0.1));
   overflow: hidden;
   transition:
     border-color 0.4s ease,
     box-shadow 0.4s ease,
-    transform 0.4s ease;
+    translate 0.4s ease;
 }
 
 .portfolio-achievement-card:hover {
   border-color: rgba(var(--theme-primary-rgb), 0.45);
   box-shadow: 0 22px 55px rgba(0, 0, 0, 0.22);
-  transform: translateY(-4px);
+  translate: 0 -4px;
 }
 
 .portfolio-achievement-carousel {

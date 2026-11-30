@@ -6,14 +6,14 @@ import {
   FiMaximize2,
   FiX,
 } from "react-icons/fi";
-import { useNavigate } from "react-router-dom";
+import { useRouteTransition } from "../../context/RouteTransitionContext";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { portfolioSectionCopyDefaults } from "../../data/portfolioSectionCopy";
 import "./ProjectDetail.css";
 import { trackPortfolioEvent } from "../../utils/analytics";
 
 export default function ProjectDetail({ project }) {
-  const navigate = useNavigate();
+  const { navigateWithCurtain } = useRouteTransition();
   const { portfolio } = usePortfolio();
   const pageCopy = {
     ...portfolioSectionCopyDefaults.projectPage,
@@ -35,7 +35,7 @@ export default function ProjectDetail({ project }) {
       <div className="detail-orb detail-orb-one" />
       <div className="detail-orb detail-orb-two" />
       <nav className="detail-nav" aria-label="Project navigation">
-        <button type="button" onClick={() => navigate("/")}>
+        <button type="button" onClick={() => navigateWithCurtain("/")}>
           <FiArrowLeft /> All projects
         </button>
         <span>{portfolio.identity.fullName || "Portfolio"}</span>

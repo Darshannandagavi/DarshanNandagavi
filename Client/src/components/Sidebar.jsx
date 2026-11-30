@@ -9,6 +9,7 @@ import {
   FiBookOpen,
   FiBriefcase,
   FiCode,
+  FiCommand,
   FiGithub,
   FiGlobe,
   FiGrid,
@@ -20,11 +21,14 @@ import {
   FiMessageCircle,
   FiTool,
   FiUser,
+  FiVolume2,
+  FiVolumeX,
   FiX,
 } from 'react-icons/fi'
 import { usePortfolio } from '../context/PortfolioContext'
 import '../Styles/Sidebar.css'
 import { trackPortfolioEvent } from '../utils/analytics'
+import { isSoundEnabled, playClick, playHover, toggleSound } from '../utils/soundEngine'
 
 const portfolioSidebarLinks = [
   {
@@ -96,8 +100,15 @@ export default function Sidebar({ sidebarBehavior = 'mini' }) {
 
   const [activeSection, setActiveSection] =
     useState('hero')
+  const [soundOn, setSoundOn] = useState(isSoundEnabled)
 
   const observerRef = useRef(null)
+
+  useEffect(() => {
+    const syncSound = (event) => setSoundOn(Boolean(event.detail))
+    window.addEventListener('portfolio-sound-changed', syncSound)
+    return () => window.removeEventListener('portfolio-sound-changed', syncSound)
+  }, [])
 
   const closeMobileSidebar = useCallback(() => {
     setIsMobileSidebarOpen(false)
@@ -417,6 +428,40 @@ export default function Sidebar({ sidebarBehavior = 'mini' }) {
         </nav>
 
         <footer className="portfolio-sidebar-footer">
+          <div className="portfolio-sidebar-utilities">
+            <button
+              type="button"
+              className={`portfolio-sidebar-util-btn${soundOn ? ' is-active' : ''}`}
+              aria-pressed={soundOn}
+              aria-label={soundOn ? 'Mute sound effects' : 'Enable sound effects'}
+              title={soundOn ? 'Sound: ON' : 'Sound: OFF'}
+              onMouseEnter={playHover}
+              onClick={() => {
+                const next = toggleSound()
+                setSoundOn(next)
+                window.dispatchEvent(new CustomEvent('portfolio-sound-changed', { detail: next }))
+              }}
+            >
+              {soundOn ? <FiVolume2 size={12} aria-hidden="true" /> : <FiVolumeX size={12} aria-hidden="true" />}
+              <span>{soundOn ? 'Sound ON' : 'Sound OFF'}</span>
+            </button>
+
+            <button
+              type="button"
+              className="portfolio-sidebar-util-btn"
+              aria-label="Open command palette"
+              title="Command Palette (Ctrl+K)"
+              onMouseEnter={playHover}
+              onClick={() => {
+                playClick()
+                window.dispatchEvent(new CustomEvent('open-command-palette'))
+              }}
+            >
+              <FiCommand size={12} aria-hidden="true" />
+              <span>⌘K</span>
+            </button>
+          </div>
+
           <span>
             &copy; {new Date().getFullYear()}{' '}
             {identity.preferredName}

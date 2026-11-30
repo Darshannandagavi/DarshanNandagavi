@@ -369,6 +369,36 @@
   color: var(--theme-muted);
 }
 
+.portfolio-sidebar-utilities {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.portfolio-sidebar-util-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--theme-border);
+  background: transparent;
+  color: var(--theme-muted);
+  font-size: 0.64rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.portfolio-sidebar-util-btn:hover,
+.portfolio-sidebar-util-btn.is-active {
+  color: var(--theme-primary);
+  border-color: rgba(var(--theme-primary-rgb), 0.45);
+  background: rgba(var(--theme-primary-rgb), 0.1);
+}
+
 /* =========================================================
    MOBILE HEADER
    ========================================================= */

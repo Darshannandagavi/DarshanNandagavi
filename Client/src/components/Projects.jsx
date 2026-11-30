@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { FiArrowUpRight } from "react-icons/fi";
-import { useNavigate } from "react-router-dom";
+import { useRouteTransition } from '../context/RouteTransitionContext'
 import { usePortfolio } from '../context/PortfolioContext'
 import { portfolioSectionCopyDefaults } from '../data/portfolioSectionCopy'
+import LiquidImage from './LiquidImage'
 import "../Styles/Projects.css";
 
 export default function Projects({
@@ -10,7 +11,7 @@ export default function Projects({
   onEditProject,
   onReorderProjects,
 }) {
-  const navigate = useNavigate();
+  const { navigateWithCurtain } = useRouteTransition();
   const [addingStackTo, setAddingStackTo] = useState('')
   const [newTechnology, setNewTechnology] = useState('')
   const { portfolio } = usePortfolio()
@@ -55,12 +56,7 @@ export default function Projects({
   );
 
   const openProject = (path) => {
-    navigate(path);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "auto",
-    });
+    navigateWithCurtain(path);
   };
 
   const handleCardKeyDown = (event, path) => {
@@ -156,20 +152,34 @@ export default function Projects({
                   >
                     {image && (
                       <figure className="portfolio-project-card-image">
-                        <img
-                          src={image}
-                          alt={imageAlt}
-                          loading="lazy"
-                          data-smart-edit-section="projectDetails"
-                          data-smart-edit-path={`${projectKey}.imagePaths.0`}
-                          onError={(event) => {
-                            event.currentTarget
-                              .closest(".portfolio-project-card-image")
-                              ?.classList.add(
-                                "portfolio-project-image-unavailable",
-                              );
-                          }}
-                        />
+                        {isSmartEdit ? (
+                          <img
+                            src={image}
+                            alt={imageAlt}
+                            loading="lazy"
+                            data-smart-edit-section="projectDetails"
+                            data-smart-edit-path={`${projectKey}.imagePaths.0`}
+                            onError={(event) => {
+                              event.currentTarget
+                                .closest(".portfolio-project-card-image")
+                                ?.classList.add(
+                                  "portfolio-project-image-unavailable",
+                                );
+                            }}
+                          />
+                        ) : (
+                          <LiquidImage
+                            src={image}
+                            alt={imageAlt}
+                            onError={(event) => {
+                              event.currentTarget
+                                .closest(".portfolio-project-card-image")
+                                ?.classList.add(
+                                  "portfolio-project-image-unavailable",
+                                );
+                            }}
+                          />
+                        )}
 
                         <figcaption>{project.category}</figcaption>
                       </figure>

@@ -1,8 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 import { PortfolioProvider, usePortfolio } from './context/PortfolioContext'
+import { RouteTransitionProvider } from './context/RouteTransitionContext'
 
 import Sidebar from './components/Sidebar'
 import Hero from './components/Hero'
@@ -21,6 +24,8 @@ import Achievements from './components/Achievements'
 import FridayPortfolioAssistant from './components/FridayPortfolioAssistant'
 import ProjectRoute from './components/Projects/ProjectRoute'
 import Admin from './components/Admin'
+import PageLoader from './components/PageLoader'
+import CommandPalette from './components/CommandPalette'
 import { trackPortfolioEvent } from './utils/analytics'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -43,6 +48,7 @@ function PortfolioHome({
   onReorderArray,
 }) {
   const mainRef = useRef(null)
+  const lenisRef = useRef(null)
   const location = useLocation()
   const { portfolio } = usePortfolio()
   const { identity } = portfolio
@@ -52,10 +58,64 @@ function PortfolioHome({
     : `sidebar-mode-${sidebarBehavior}`
 
   const scrollToSection = (sectionId) => {
-    document
-      .getElementById(sectionId)
-      ?.scrollIntoView({ behavior: 'smooth' })
+    const target = document.getElementById(sectionId)
+    if (!target) return
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target)
+      return
+    }
+    target.scrollIntoView({ behavior: 'smooth' })
   }
+
+  useEffect(() => {
+    if (isSmartEdit) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      anchors: true,
+    })
+    lenisRef.current = lenis
+
+    const skewTargets = gsap.utils.toArray(
+      '.portfolio-project-card, .portfolio-achievement-card',
+      mainRef.current,
+    )
+    const skewSetters = skewTargets.map((target) => ({
+      skew: gsap.quickTo(target, 'skewY', { duration: 2, ease: 'power2.out' }),
+      glow: gsap.quickTo(target, '--scroll-glow', { duration: 0.32, ease: 'power2.out' }),
+    }))
+
+    lenis.on('scroll', ({ velocity }) => {
+      ScrollTrigger.update()
+      if (!skewSetters.length) return
+      const targetSkew = Math.max(-10, Math.min(14, velocity * 0.2))
+      const targetGlow = Math.min(1, Math.abs(velocity) / 24)
+      skewSetters.forEach(({ skew, glow }) => {
+        skew(targetSkew)
+        glow(targetGlow)
+      })
+    })
+
+    const updateLenis = (time) => {
+      lenis.raf(time * 1000)
+    }
+    gsap.ticker.add(updateLenis)
+    gsap.ticker.lagSmoothing(0)
+
+    return () => {
+      lenisRef.current = null
+      gsap.ticker.remove(updateLenis)
+      lenis.destroy()
+      if (skewTargets.length) {
+        gsap.set(skewTargets, { clearProps: 'skewY,--scroll-glow' })
+      }
+    }
+  }, [isSmartEdit])
 
   useEffect(() => {
     trackPortfolioEvent('page_view', { path: location.pathname })
@@ -355,12 +415,9 @@ function PortfolioHome({
 
 function PortfolioContent() {
   const { portfolio, error, isLoading, reload } = usePortfolio()
+  const [loaderDone, setLoaderDone] = useState(false)
 
-  if (isLoading) {
-    return <main role="status">Loading portfolio...</main>
-  }
-
-  if (error || !portfolio) {
+  if (error || (!isLoading && !portfolio)) {
     return (
       <main role="alert">
         <p>Portfolio content could not be loaded: {error}</p>
@@ -371,12 +428,23 @@ function PortfolioContent() {
 
   return (
     <>
-      <Routes>
-        <Route path="/" element={<PortfolioHome />} />
-        <Route path="/projects/:projectSlug" element={<ProjectRoute />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-      <FridayPortfolioAssistant />
+      {!loaderDone && (
+        <PageLoader
+          isReady={!isLoading && Boolean(portfolio)}
+          name={portfolio?.identity?.fullName}
+          onFinish={() => setLoaderDone(true)}
+        />
+      )}
+      {!isLoading && portfolio && (
+        <>
+          <Routes>
+            <Route path="/" element={<PortfolioHome />} />
+            <Route path="/projects/:projectSlug" element={<ProjectRoute />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+          <FridayPortfolioAssistant />
+        </>
+      )}
     </>
   );
 }
@@ -388,7 +456,15 @@ function AppContent() {
         path="/admin/*"
         element={<Admin PortfolioView={PortfolioHome} />}
       />
-      <Route path="*" element={<PortfolioContent />} />
+      <Route
+        path="*"
+        element={(
+          <RouteTransitionProvider>
+            <PortfolioContent />
+            <CommandPalette />
+          </RouteTransitionProvider>
+        )}
+      />
     </Routes>
   )
 }
